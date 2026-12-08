@@ -7,11 +7,22 @@
 
 using namespace std;
 
+void debug(vector<string> s) {
+
+    for (auto e : s) {
+        cout << e << "++";
+    }
+    cout << "\n";
+
+}
+
 int main(int argc, char* argv[]) {
 
     // guardado as entradas da forma Xi
     unordered_map<string, int> X;
-    fstream arquivo("../commands/soma.txt");
+    string funcao = argv[argc-1];
+    string path = "../commands/" + funcao + ".txt";
+    fstream arquivo(path);
 
     if (!arquivo.is_open()) {
         cerr << "falha: arquivo não encontrado\n";
@@ -21,13 +32,12 @@ int main(int argc, char* argv[]) {
     // tratamento da entrada
     // -------------------------------------------------
 
-    for (int i = 1; i < argc; i++) {
+    for (int i = 1; i < argc - 1; i++) {
         string id = "X" + to_string(i);
         X[id] = stoi(argv[i]);
     }
 
     string line;
-
     vector<string> instructions;
     instructions.push_back(" "); // primeira instrucao comecar em 1
 
@@ -52,7 +62,7 @@ int main(int argc, char* argv[]) {
 
         // registrar labels
         if (parts[0][0] == '[') {
-            string L = to_string(parts[0][1]);
+            string L(1, parts[0][1]);
             P.register_label(L, i);
         }
 

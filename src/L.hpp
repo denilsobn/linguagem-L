@@ -48,7 +48,7 @@ class LanguageL {
             return sub(ins_parts[0]);
         }
         else if (ins_parts[0] == "IF") {
-            return go_to(ins_parts[1], ins_parts.back(), ins_parts[3]);
+            return go_to(ins_parts[1], ins_parts.back());
         }
 
         return 0;
@@ -70,15 +70,17 @@ class LanguageL {
 
     bool sub(string V) {
         if (V[0] == 'X') {
-            X[V]--;
+            X[V] = max(0, X[V] - 1);
         }
         else if (V[0] == 'Z') {
-            Z[V]--;
+            Z[V] = max(0, Z[V] - 1);
         }
-        else if (V == "V"){
-            y = max(y, y-1);
+        else if (V == "Y"){
+            y = max(0, y-1);
         }
+
         curr_instruction++;
+
         return 1;
     }
 
@@ -86,24 +88,26 @@ class LanguageL {
         Label[L] = i;
     }
 
-    bool go_to(string V, string L, string v) {
-        int value = stoi(v);
+    bool go_to(string V, string L) {
 
         if (V[0] == 'X' && X[V] != 0) {
 
-            if (Label[L] == 0) {
-                curr_instruction = size + 1;
-            }
-            else curr_instruction = Label[L];
+            if (Label[L] == 0) Label[L] = size + 1;
+            curr_instruction = Label[L];
             
             return 1;
         }
         else if (V[0] == 'Z' && Z[V] != 0) {
 
-            if (Label[L] == 0) {
-                curr_instruction = size + 1;
-            }
-            else curr_instruction = Label[L];
+            if (Label[L] == 0) Label[L] = size + 1;
+            curr_instruction = Label[L];
+
+            return 1;
+        }
+        else if (V == "Y" && y != 0) {
+            
+            if (Label[L] == 0) Label[L] = size + 1;
+            curr_instruction = Label[L];
 
             return 1;
         }
@@ -114,6 +118,12 @@ class LanguageL {
 
     }
 
+    void var_states() {
+        string s = "( " + to_string(curr_instruction) + ", ";
+
+        
+
+    }
 
 };
 
