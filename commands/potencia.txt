@@ -1,0 +1,34 @@
+Y <- Y + 1
+[A] IF X2 != 0 GOTO B
+    Z9 <- Z9 + 1
+    IF Z9 != 0 GOTO E
+[B] X2 <- X2 - 1
+    IF Y != 0 GOTO C
+    Z9 <- Z9 + 1
+    IF Z9 != 0 GOTO A
+[C] Y <- Y - 1
+    Z1 <- Z1 + 1
+    IF Y != 0 GOTO C
+[D] IF X1 != 0 GOTO F
+    Z9 <- Z9 + 1
+    IF Z9 != 0 GOTO I
+[F] X1 <- X1 - 1
+    Z2 <- Z2 + 1
+[G] Z1 <- Z1 - 1
+    Y <- Y + 1
+    Z3 <- Z3 + 1
+    IF Z1 != 0 GOTO G
+[H] Z3 <- Z3 - 1
+    Z1 <- Z1 + 1
+    IF Z3 != 0 GOTO H
+    IF X1 != 0 GOTO F
+[I] IF Z2 != 0 GOTO J
+    Z9 <- Z9 + 1
+    IF Z9 != 0 GOTO K
+[J] Z2 <- Z2 - 1
+    X1 <- X1 + 1
+    IF Z2 != 0 GOTO J
+[K] Z1 <- Z1 - 1
+    IF Z1 != 0 GOTO K
+    Z9 <- Z9 + 1
+    IF Z9 != 0 GOTO A

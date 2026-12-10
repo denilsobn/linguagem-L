@@ -1,0 +1,12 @@
+[A] IF X1 != 0 GOTO B
+    IF X2 != 0 GOTO C
+    Y <- Y + 1
+[C] Z9 <- Z9 + 1
+    IF Z9 != 0 GOTO E
+[B] IF X2 != 0 GOTO D
+    Z9 <- Z9 + 1
+    IF Z9 != 0 GOTO E
+[D] X1 <- X1 - 1
+    X2 <- X2 - 1
+    Z9 <- Z9 + 1
+    IF Z9 != 0 GOTO A

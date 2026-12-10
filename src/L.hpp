@@ -3,16 +3,9 @@
 
 #include <tuple>
 #include <vector>
-#include <unordered_map>
+#include <map>
 
 using namespace std;
-
-const int INF = 1e6;
-
-// next_instruction -> instrucao atual
-// Label -> relacionar o Label a um numero da instrução
-
-// tratar caso onde vai para um label que não existe
 
 class LanguageL {
     public:
@@ -20,11 +13,11 @@ class LanguageL {
     int curr_instruction;
     int y;
     int size;
-    unordered_map<string, int> Z;
-    unordered_map<string, int> Label;
-    unordered_map<string, int> X;
+    map<string, int> Z;
+    map<string, int> Label;
+    map<string, int> X;
 
-    LanguageL(unordered_map<string, int> X, int size) {
+    LanguageL(map<string, int> X, int size) {
         this->curr_instruction = 1;
         this->y = 0;
         this->size = size;
@@ -85,7 +78,14 @@ class LanguageL {
     }
 
     void register_label(string L, int i) {
-        Label[L] = i;
+        L.erase(L.begin());
+        L.pop_back();
+        if (Label[L] == 0) Label[L] = i;
+    }
+
+    void register_var(string V) {
+        if (V[0] == 'X') X[V];
+        else if(V[0] == 'Z') Z[V];
     }
 
     bool go_to(string V, string L) {
@@ -118,11 +118,17 @@ class LanguageL {
 
     }
 
-    void var_states() {
-        string s = "( " + to_string(curr_instruction) + ", ";
+    string var_states() {
+        string s = "(" + to_string(curr_instruction) + ", {";
+        for (const auto& e : X) {
+            s += e.first + " = " + to_string(e.second) + ", ";
+        }
+        for (const auto& e : Z) {
+            s += e.first + " = " + to_string(e.second) + ", ";
+        }
+        s += "Y = " + to_string(y) + "})";
 
-        
-
+        return s;
     }
 
 };

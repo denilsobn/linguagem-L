@@ -1,9 +1,10 @@
 #include <iostream>
-#include <unordered_map>
+#include <map>
 #include <sstream>
 #include <fstream>
 #include <vector>
 #include "L.hpp"
+#include <string.h>
 
 using namespace std;
 
@@ -16,10 +17,10 @@ void debug(vector<string> s) {
 
 }
 
-int main(int argc, char* argv[]) {
+int32_t main(int32_t argc, char* argv[]) {
 
     // guardado as entradas da forma Xi
-    unordered_map<string, int> X;
+    map<string, int> X;
     string funcao = argv[argc-1];
     string path = "../commands/" + funcao + ".txt";
     fstream arquivo(path);
@@ -32,14 +33,22 @@ int main(int argc, char* argv[]) {
     // tratamento da entrada
     // -------------------------------------------------
 
-    for (int i = 1; i < argc - 1; i++) {
-        string id = "X" + to_string(i);
+    bool v = 0;
+
+    int i = 1;
+    if (strcmp(argv[1], "-v") == 0) {
+        v = 1;
+        i++;
+    }
+
+    for (int j = 1; i < argc - 1; i++, j++) {
+        string id = "X" + to_string(j);
         X[id] = stoi(argv[i]);
     }
 
     string line;
     vector<string> instructions;
-    instructions.push_back(" "); // primeira instrucao comecar em 1
+    instructions.push_back(" ");
 
     while(getline(arquivo, line)) {
         if (line.size() < 2) continue;
@@ -60,13 +69,29 @@ int main(int argc, char* argv[]) {
             parts.push_back(temp);
         }
 
-        // registrar labels
         if (parts[0][0] == '[') {
-            string L(1, parts[0][1]);
+            string L = parts[0];
             P.register_label(L, i);
+
+            if (parts[1] == "IF" && (parts[2][0] == 'Z' || parts[2][0] == 'X')) {
+                P.register_var(parts[2]);
+            }
+            else if (parts[1][0] == 'Z' || parts[1][0] == 'X') {
+                P.register_var(parts[1]);
+            }
+        }
+
+        if (parts[0][0] == 'Z' || parts[0][0] == 'X') {
+            P.register_var(parts[0]);
+        }
+
+        if (parts[0] == "IF" && (parts[1][0] == 'Z' || parts[1][0] == 'X')) {
+            P.register_var(parts[1]);
         }
 
     }
+
+    if (v) cout << P.var_states() << "\n";
 
     while(P.get_n_instruction() <= P.get_size()) {
 
@@ -80,9 +105,11 @@ int main(int argc, char* argv[]) {
         }
 
         P.process_ins(parts);
+
+        if (v) cout << P.var_states() << "\n";
     }
 
-    cout << P.y << "\n";
+    cout << "Y = " << P.y << "\n";
 
     return 0;
 }
